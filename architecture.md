@@ -12,6 +12,8 @@ Le script `scripts/generate-static.mjs` utilise esbuild et `react-dom/server` d�
 
 Le serveur Vite sert les mêmes métadonnées et le contenu HTML par route via un middleware SSR de développement ; le build reste entièrement statique. Le serveur Express optionnel local sert les fichiers générés et renvoie 404 pour les chemins inconnus. Le sitemap, robots.txt et le manifeste de routes sont explicites. Les erreurs sont exclues du sitemap. Les prix ont un repli partagé entre accueil et page tarifs ; après modification du CMS, un nouveau build actualise les pages HTML initiales.
 
+`getPageMetaTags` et `getCanonicalUrl` centralisent les balises utilisées par le rendu et `PageMetadata`. Les images sociales sont des JPEG 1200 × 630 versionnés, dérivés des médias locaux avec préservation de la photo intégrale et matte bleu nuit ; `scripts/prepare-share-images.py` permet de les reproduire mais ne tourne pas sur l’hébergeur. `scripts/generate-seo.mjs` produit sitemap, robots.txt et manifeste avant Vite : les titres et routes ne sont plus maintenus en double. Les fichiers SEO générés restent versionnés pour l’aperçu et sont copiés dans la distribution statique.
+
 ## Direction visuelle
 
 Conserver la charte installée : Fraunces pour les titres, DM Sans pour les textes ; crème et bleu nuit avec accents turquoise/jaune du diaphragme PICON. Les nouvelles pages utilisent une mise en page éditoriale aérée : titres affirmés, photographies originales larges, numéros de sections et séparateurs fins. Les visuels montrent les tirages et le laboratoire, sans fausse preuve sociale ni illustration générée présentée comme réelle.

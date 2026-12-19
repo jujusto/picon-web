@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import {
+  getCanonicalUrl,
+  getPageMetaTags,
   getPageSeo,
-  PUBLIC_ORIGIN,
-  SHARE_IMAGE,
   structuredData,
 } from "@/lib/seo";
 
@@ -13,39 +13,22 @@ export function PageMetadata() {
     const page = getPageSeo(location);
     document.title = page.title;
     document.documentElement.lang = "fr";
-    const meta = (name: string, content: string, property = false) => {
-      const attribute = property ? "property" : "name";
+    for (const tag of getPageMetaTags(page)) {
       let element = document.head.querySelector<HTMLMetaElement>(
-        `meta[${attribute}="${name}"]`
+        `meta[${tag.attribute}="${tag.key}"]`
       );
       if (!element) {
         element = document.createElement("meta");
-        element.setAttribute(attribute, name);
+        element.setAttribute(tag.attribute, tag.key);
         document.head.appendChild(element);
       }
-      element.content = content;
-    };
-    meta("description", page.description);
-    meta("robots", page.noindex ? "noindex,follow" : "index,follow");
-    meta("og:title", page.title, true);
-    meta("og:description", page.description, true);
-    meta("og:type", "website", true);
-    meta("og:site_name", "PICON", true);
-    meta("og:locale", "fr_TG", true);
-    meta("og:image", SHARE_IMAGE, true);
-    meta(
-      "og:image:alt",
-      "Galerie de portraits et souvenirs imprimés PICON",
-      true
-    );
-    meta("twitter:card", "summary_large_image");
-    meta("twitter:title", page.title);
-    meta("twitter:description", page.description);
-    meta("twitter:image", SHARE_IMAGE);
+      element.content = tag.content;
+    }
     let canonical = document.head.querySelector<HTMLLinkElement>(
       'link[rel="canonical"]'
     );
-    if (page.noindex) {
+    const canonicalUrl = getCanonicalUrl(page);
+    if (!canonicalUrl) {
       canonical?.remove();
       document.head.querySelector('meta[property="og:url"]')?.remove();
     } else {
@@ -54,8 +37,7 @@ export function PageMetadata() {
         canonical.rel = "canonical";
         document.head.appendChild(canonical);
       }
-      canonical.href = PUBLIC_ORIGIN + page.path;
-      meta("og:url", PUBLIC_ORIGIN + page.path, true);
+      canonical.href = canonicalUrl;
     }
     document.getElementById("picon-structured-data")?.remove();
     const data = structuredData(page);

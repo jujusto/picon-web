@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /api/
+Disallow: /__manus__/
 
 Sitemap: https://photopicon.com/sitemap.xml

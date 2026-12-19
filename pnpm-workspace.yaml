@@ -1,0 +1,7 @@
+packages:
+  - "."
+
+# Scripts requis par la compilation Vite/Tailwind avec pnpm 10.
+onlyBuiltDependencies:
+  - esbuild
+  - "@tailwindcss/oxide"

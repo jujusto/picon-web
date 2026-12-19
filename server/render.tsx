@@ -4,14 +4,14 @@ import App from "../client/src/App";
 import { fetchPiconFormats, type PiconFormat } from "../client/src/lib/cms";
 import { DEFAULT_FORMATS } from "../client/src/lib/formats";
 import {
-  PUBLIC_PAGES,
-  PUBLIC_ORIGIN,
-  SHARE_IMAGE,
+  getCanonicalUrl,
+  getPageMetaTags,
   getPageSeo,
+  normalizePagePath,
   structuredData,
 } from "../client/src/lib/seo";
 
-export { PUBLIC_PAGES };
+export { PUBLIC_PAGES } from "../client/src/lib/seo";
 
 function escape(value: string): string {
   return value
@@ -40,34 +40,23 @@ export function renderDocument(
   path: string,
   formats = DEFAULT_FORMATS
 ) {
-  const page = getPageSeo(path);
+  const normalized = normalizePagePath(path);
+  const page = getPageSeo(normalized);
   const body = renderToString(
-    <Router ssrPath={path}>
+    <Router ssrPath={normalized}>
       <App initialFormats={formats} />
     </Router>
   );
   const tags = [
     `<title>${escape(page.title)}</title>`,
-    `<meta name="description" content="${escape(page.description)}" />`,
-    `<meta name="robots" content="${page.noindex ? "noindex,follow" : "index,follow"}" />`,
-    `<meta property="og:title" content="${escape(page.title)}" />`,
-    `<meta property="og:description" content="${escape(page.description)}" />`,
-    '<meta property="og:type" content="website" />',
-    '<meta property="og:site_name" content="PICON" />',
-    '<meta property="og:locale" content="fr_TG" />',
-    `<meta property="og:image" content="${SHARE_IMAGE}" />`,
-    '<meta property="og:image:alt" content="Galerie de portraits et souvenirs imprimés PICON" />',
-    '<meta name="twitter:card" content="summary_large_image" />',
-    `<meta name="twitter:title" content="${escape(page.title)}" />`,
-    `<meta name="twitter:description" content="${escape(page.description)}" />`,
-    `<meta name="twitter:image" content="${SHARE_IMAGE}" />`,
+    ...getPageMetaTags(page).map(
+      tag =>
+        `<meta ${tag.attribute}="${escape(tag.key)}" content="${escape(tag.content)}" />`
+    ),
   ];
-  if (!page.noindex) {
-    tags.push(`<link rel="canonical" href="${PUBLIC_ORIGIN + page.path}" />`);
-    tags.push(
-      `<meta property="og:url" content="${PUBLIC_ORIGIN + page.path}" />`
-    );
-  }
+  const canonical = getCanonicalUrl(page);
+  if (canonical)
+    tags.push(`<link rel="canonical" href="${escape(canonical)}" />`);
   const schema = structuredData(page);
   if (schema)
     tags.push(
