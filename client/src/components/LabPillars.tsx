@@ -76,7 +76,7 @@ export function LabPillars() {
           <div className="lg:col-span-7 relative group overflow-hidden rounded-3xl shadow-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-2">
             <div className="relative overflow-hidden rounded-2xl">
               <img
-                src="/manus-storage/picon-inspection-tirage_f61acdcc.webp"
+                src="/media/picon-inspection-tirage_f61acdcc.webp"
                 alt="Tireur PICON vérifiant un tirage photo sous loupe de précision"
                 className="w-full h-[400px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
               />
@@ -98,7 +98,7 @@ export function LabPillars() {
           <div className="lg:col-span-5 relative group overflow-hidden rounded-3xl shadow-2xl border border-white/10 bg-white/5 backdrop-blur-xl p-2">
             <div className="relative overflow-hidden rounded-2xl">
               <img
-                src="/manus-storage/picon-galerie-memoire_28c00c18.webp"
+                src="/media/picon-galerie-memoire_28c00c18.webp"
                 alt="Galerie de portraits et de souvenirs imprimés en tirages d’art PICON"
                 className="w-full h-[400px] sm:h-[480px] object-cover transition-transform duration-700 group-hover:scale-105"
               />

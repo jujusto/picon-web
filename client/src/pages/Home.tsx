@@ -9,6 +9,7 @@ import { PlayStoreButton } from "@/components/PlayStoreButton";
 import { PricingSection } from "@/components/PricingSection";
 import { SideGalleries } from "@/components/SideGalleries";
 import { SectionDivider } from "@/components/SectionDivider";
+import { SeoPageLinks } from "@/components/SeoPageLayout";
 import { AmbientBackground } from "@/components/AmbientBackground";
 import {
   ArrowDown,
@@ -49,17 +50,17 @@ export default function Home() {
                 </div>
 
                 <h1 className="text-4xl sm:text-6xl lg:text-7xl leading-[1.05] font-display text-[#1A1A1A]">
-                  Vos souvenirs commencent{" "}
+                  Impression photo au Togo :{" "}
                   <span className="font-display-italic bg-gradient-to-r from-[#1AB5A3] via-[#F5D33E] to-[#7C4DBC] bg-clip-text text-transparent">
-                    ici.
+                    vos souvenirs sur papier.
                   </span>
                 </h1>
 
                 <p className="text-lg sm:text-xl text-[#666666] font-normal leading-relaxed max-w-2xl">
-                  PICON, votre laboratoire digital au Togo, s'invite dans votre
-                  poche. Sélectionnez vos photos, découvrez les formats
-                  disponibles et préparez vos tirages depuis l'application
-                  officielle.
+                  Préparez vos tirages photo au Togo depuis l’application PICON.
+                  Sélectionnez vos images, choisissez les formats disponibles et
+                  recevez vos impressions à domicile selon les modalités proposées
+                  dans l’application.
                 </p>
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-1">
@@ -125,11 +126,11 @@ export default function Home() {
                     controls
                     playsInline
                     preload="metadata"
-                    poster="/manus-storage/picon-app-demo-poster_db3abc42.jpg"
+                    poster="/media/picon-app-demo-poster_db3abc42.jpg"
                     className="aspect-[9/16] w-full rounded-2xl bg-[#0A1F44] object-contain"
                   >
                     <source
-                      src="/manus-storage/picon-app-demo_7ff673fa.mp4"
+                      src="/media/picon-app-demo_7ff673fa.mp4"
                       type="video/mp4"
                     />
                     Votre navigateur ne prend pas en charge la lecture vidéo.
@@ -143,6 +144,8 @@ export default function Home() {
             </div>
           </div>
         </section>
+
+        <SeoPageLinks />
 
         {/* ============ TRANSITIONS EN DOUBLE VAGUE ============ */}
         <SectionDivider from="#FAFAF7" to="#16171C" height={160} />

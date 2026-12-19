@@ -100,7 +100,7 @@ export function ProcessSteps() {
         >
           <div className="h-full min-h-[280px] sm:min-h-[380px] relative bg-[#062B66]">
             <img
-              src="/manus-storage/livraison-colis_24050a80.webp"
+              src="/media/livraison-colis_24050a80.webp"
               alt="Livraison des tirages PICON au Togo"
               className="w-full h-full object-cover min-h-[380px]"
             />

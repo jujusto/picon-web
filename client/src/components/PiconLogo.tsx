@@ -25,7 +25,7 @@ export function PiconLogo({
   return (
     <div className={`flex flex-col items-start gap-1 ${className}`}>
       <img
-        src="/manus-storage/pro_df9fdac2.png"
+        src="/media/pro_df9fdac2.png"
         alt="PICON"
         className={`${logoSizes[size]} h-auto object-contain object-left`}
       />

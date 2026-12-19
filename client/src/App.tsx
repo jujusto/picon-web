@@ -1,46 +1,52 @@
 import { Toaster } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import NotFound from "@/pages/NotFound";
+import { PageMetadata } from "@/components/PageMetadata";
 import { Route, Switch } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
+import { FormatProvider } from "./lib/formats";
+import type { PiconFormat } from "./lib/cms";
 import Home from "./pages/Home";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import TermsAndSales from "./pages/TermsAndSales";
+import NotFound from "./pages/NotFound";
+import TiragePhoto from "./pages/TiragePhoto";
+import TarifsPhoto from "./pages/TarifsPhoto";
+import ApplicationPhoto from "./pages/ApplicationPhoto";
 
-
-function Router() {
+function PageRouter() {
   return (
     <Switch>
-      <Route path={"/"} component={Home} />
-      <Route path={"/politique-de-confidentialite"} component={PrivacyPolicy} />
-      <Route path={"/cgu-cgv"} component={TermsAndSales} />
-      <Route path={"/404"} component={NotFound} />
-      {/* Final fallback route */}
+      <Route path="/" component={Home} />
+      <Route path="/tirage-photo-togo" component={TiragePhoto} />
+      <Route path="/tarifs-formats-photo" component={TarifsPhoto} />
+      <Route
+        path="/application-impression-photo"
+        component={ApplicationPhoto}
+      />
+      <Route path="/politique-de-confidentialite" component={PrivacyPolicy} />
+      <Route path="/cgu-cgv" component={TermsAndSales} />
       <Route component={NotFound} />
     </Switch>
   );
 }
 
-// NOTE: About Theme
-// - First choose a default theme according to your design style (dark or light bg), than change color palette in index.css
-//   to keep consistent foreground/background color across components
-// - If you want to make theme switchable, pass `switchable` ThemeProvider and use `useTheme` hook
-
-function App() {
+export default function App({
+  initialFormats,
+}: {
+  initialFormats?: PiconFormat[];
+}) {
   return (
     <ErrorBoundary>
-      <ThemeProvider
-        defaultTheme="light"
-        switchable
-      >
-        <TooltipProvider>
-          <Toaster />
-          <Router />
-        </TooltipProvider>
+      <ThemeProvider defaultTheme="light" switchable>
+        <FormatProvider initialFormats={initialFormats}>
+          <TooltipProvider>
+            <PageMetadata />
+            <Toaster />
+            <PageRouter />
+          </TooltipProvider>
+        </FormatProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
 }
-
-export default App;

@@ -48,6 +48,9 @@ const cache = new Map<string, { expires: number; value: RawPost[] }>();
 const inFlight = new Map<string, Promise<RawPost[]>>();
 
 function plainText(html = ""): string {
+  if (typeof document === "undefined") {
+    return html.replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
+  }
   const element = document.createElement("div");
   element.innerHTML = html;
   return (element.textContent || element.innerText || "").replace(/\s+/g, " ").trim();
@@ -70,6 +73,7 @@ async function getPosts(type: "picon_format" | "picon_faq" | "picon_feature"): P
 
   const request = fetch(`${API_ROOT}/${type}?per_page=100&_embed=1`, {
     headers: { Accept: "application/json" },
+    signal: AbortSignal.timeout(8000),
   })
     .then(async (response) => {
       if (!response.ok) throw new Error(`WordPress REST ${response.status}`);

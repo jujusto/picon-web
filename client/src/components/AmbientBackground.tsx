@@ -1,4 +1,4 @@
-const FAVICON = "/manus-storage/picon-favicon-source_5f0b2de9.png";
+const FAVICON = "/media/picon-favicon-source_5f0b2de9.png";
 
 /** Halo optique du hero, dérivé du diaphragme PICON et purement décoratif. */
 export function AmbientBackground() {

@@ -2,31 +2,33 @@ import express from "express";
 import { createServer } from "http";
 import path from "path";
 import { fileURLToPath } from "url";
+import { existsSync } from "node:fs";
 
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 async function startServer() {
   const app = express();
-  const server = createServer(app);
-
-  // Serve static files from dist/public in production
   const staticPath =
     process.env.NODE_ENV === "production"
       ? path.resolve(__dirname, "public")
       : path.resolve(__dirname, "..", "dist", "public");
-
-  app.use(express.static(staticPath));
-
-  // Handle client-side routing - serve index.html for all routes
-  app.get("*", (_req, res) => {
-    res.sendFile(path.join(staticPath, "index.html"));
+  app.use(
+    express.static(staticPath, { extensions: ["html"], redirect: false })
+  );
+  app.get("*", (req, res) => {
+    const clean = req.path.replace(/\/+$/, "") || "/";
+    if (req.path !== clean && !clean.includes("..")) {
+      const known = path.join(staticPath, `${clean.slice(1)}.html`);
+      if (existsSync(known)) {
+        res.redirect(301, clean);
+        return;
+      }
+    }
+    res.status(404).sendFile(path.join(staticPath, "404.html"));
   });
-
-  const port = process.env.PORT || 3000;
-
-  server.listen(port, () => {
-    console.log(`Server running on http://localhost:${port}/`);
+  const port = Number(process.env.PORT || 3000);
+  createServer(app).listen(port, "0.0.0.0", () => {
+    console.log(`PICON prêt sur le port ${port}`);
   });
 }
 

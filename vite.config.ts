@@ -203,7 +203,35 @@ function vitePluginStorageProxy(): Plugin {
   };
 }
 
-const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy()];
+function vitePluginPiconHtml(): Plugin {
+  return {
+    name: "picon-initial-html",
+    configureServer(server) {
+      let formats: Promise<unknown> | undefined;
+      server.middlewares.use(async (req, res, next) => {
+        const url = new URL(req.url || "/", "http://localhost");
+        if (!['GET', 'HEAD'].includes(req.method || '') || url.pathname.includes('.') || /^\/(src|@|node_modules|__manus__|manus-storage|media)\b/.test(url.pathname)) {
+          next();
+          return;
+        }
+        try {
+          const renderer = await server.ssrLoadModule(path.join(PROJECT_ROOT, "server/render.tsx"));
+          formats ||= renderer.getInitialFormats();
+          const template = fs.readFileSync(path.join(PROJECT_ROOT, "client/index.html"), "utf8");
+          const result = renderer.renderDocument(template, url.pathname, await formats);
+          const html = await server.transformIndexHtml(url.pathname, result.html);
+          res.writeHead(result.status, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+          res.end(req.method === "HEAD" ? undefined : html);
+        } catch (error) {
+          server.ssrFixStacktrace(error as Error);
+          next(error);
+        }
+      });
+    },
+  };
+}
+
+const plugins = [react(), tailwindcss(), jsxLocPlugin(), vitePluginManusRuntime(), vitePluginManusDebugCollector(), vitePluginStorageProxy(), vitePluginPiconHtml()];
 
 export default defineConfig({
   plugins,

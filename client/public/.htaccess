@@ -1,9 +1,21 @@
+# Distribution statique PICON — ne concerne pas api.photopicon.com.
 Options -MultiViews
+DirectoryIndex index.html
+ErrorDocument 404 /404.html
+
 <IfModule mod_rewrite.c>
   RewriteEngine On
   RewriteBase /
-  RewriteRule ^index\.html$ - [L]
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
-  RewriteRule . /index.html [L]
+
+  # URL propres et stables pour les pages publiques.
+  RewriteRule ^(tirage-photo-togo|tarifs-formats-photo|application-impression-photo|cgu-cgv|politique-de-confidentialite)/$ /$1 [R=301,L]
+  RewriteRule ^(tirage-photo-togo|tarifs-formats-photo|application-impression-photo|cgu-cgv|politique-de-confidentialite)$ $1.html [L]
+
+  # Fichiers et dossiers réels conservés (médias, CSS, JS, vérification…).
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+
+  # Pas de fallback 200 vers l’accueil : une URL absente est une erreur 404.
+  RewriteRule ^ - [R=404,L]
 </IfModule>
